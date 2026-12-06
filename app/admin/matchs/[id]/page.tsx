@@ -84,7 +84,7 @@ export default async function AdminMatchPage({
             ⚽ Direct : équipes, buts, cartons
           </Link>
         )}
-        {started && match.status === "published" && (
+        {started && match.status === "published" && match.home_score != null && match.away_score != null && (
           <Link href={publicPage} className="btn-ghost">
             Page publique du match
           </Link>
