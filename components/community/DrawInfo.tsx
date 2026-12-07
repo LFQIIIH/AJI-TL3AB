@@ -50,12 +50,17 @@ export default function DrawInfo({
         prochain match gratuitement.
       </p>
 
-      {pool && (
-        <p className="mt-5 text-lg">
-          Déjà <span className="font-bold text-highlight">{pool.entrants}</span> {pool.entrants > 1 ? "joueurs" : "joueur"} dans le tirage de ce
-          mois.
-        </p>
-      )}
+      {pool &&
+        (pool.entrants > 0 ? (
+          <p className="mt-5 text-lg">
+            Déjà <span className="font-bold text-highlight">{pool.entrants}</span> {pool.entrants > 1 ? "joueurs" : "joueur"} dans le tirage de
+            ce mois.
+          </p>
+        ) : (
+          <p className="mt-5 text-lg">
+            Le tirage de ce mois est <span className="font-bold text-highlight">grand ouvert</span> : joue un match et tu es dedans.
+          </p>
+        ))}
 
       {!compact && (
         <ul className="mt-6 space-y-2 text-sm text-white/80">

@@ -172,13 +172,13 @@ export default function SessionSignups({ sessions: all, program }: { sessions: T
           return (
             <article key={id} className={`card flex flex-col p-5 ${confirmed ? "border-2 border-primary" : ""}`}>
               <div className="flex items-start justify-between gap-3">
-                <div>
-                  <p className="flex items-center gap-2 text-sm font-semibold capitalize text-ink-muted">
-                    <Icon name="calendar" className="h-4 w-4" />
-                    {formatDayLong(date)}
+                <div className="min-w-0">
+                  <p className="headline text-3xl">{formatDayLong(date)}</p>
+                  <p className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-ink-muted">
+                    <Icon name="clock" className="h-4 w-4 shrink-0" />
+                    {formatTime(time)}
                   </p>
-                  <p className="headline mt-1 text-5xl">{formatTime(time)}</p>
-                  <p className="mt-2 flex items-center gap-1.5 text-sm">
+                  <p className="mt-1 flex items-center gap-1.5 text-sm">
                     <Icon name="pin" className="h-4 w-4 shrink-0 text-primary" />
                     <span className="font-semibold">{sessionPlace(session)}</span>
                   </p>

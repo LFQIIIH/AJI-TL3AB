@@ -1,15 +1,20 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { WhatsAppIcon } from "@/components/Icons";
 import { whatsappLink } from "@/lib/config";
 
+const HIDDEN_ON = ["/connexion", "/auth", "/admin"];
+
 /**
  * Shortcut to ask a question on WhatsApp. It slides away while the visitor
  * scrolls down (so it never covers what they're reading or tapping) and comes
- * back when they scroll up or reach the top.
+ * back when they scroll up or reach the top. Not shown on sign-in and admin
+ * pages, where it would sit on top of form fields and links.
  */
 export default function WhatsAppFab() {
+  const pathname = usePathname();
   const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
@@ -31,6 +36,7 @@ export default function WhatsAppFab() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  if (HIDDEN_ON.some((p) => pathname === p || pathname.startsWith(`${p}/`))) return null;
   return (
     <a
       href={whatsappLink("Salam AJI TL3AB ! 3ndi so2al :")}

@@ -34,8 +34,13 @@ export default async function JouerPage() {
       </p>
       <JouerTabs current="/jouer" className="mt-6" />
       <JoinBanner className="mt-6" />
+      {/* The matches come first: they're what people open this page for. */}
+      <div className="mt-8">
+        <MatchBrowser matches={matches} nextPublication={nextPublication} />
+      </div>
+      <h2 className="eyebrow mt-14">Bon à savoir</h2>
       <InfoStrip
-        className="mt-8"
+        className="mt-4"
         items={[
           { icon: "cash", label: "Paiement", value: "Portefeuille prépayé (WhatsApp, virement, cash)" },
           { icon: "clock", label: "Arrivée", value: "10 min avant le coup d'envoi" },
@@ -45,9 +50,6 @@ export default async function JouerPage() {
         ]}
       />
       <PackOffer variant="jouer" className="mt-8" />
-      <div className="mt-10">
-        <MatchBrowser matches={matches} nextPublication={nextPublication} />
-      </div>
       <RelatedLinks page="jouer" title="Entre deux matchs" className="mt-16 border-t border-line pt-12" />
     </div>
   );
