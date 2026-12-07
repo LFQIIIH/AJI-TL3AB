@@ -8,7 +8,8 @@ import MatchAlertButton from "@/components/MatchAlertButton";
 import DrawInfo from "@/components/community/DrawInfo";
 import ResultsGrid from "@/components/community/ResultsGrid";
 import TeamOfMonth from "@/components/community/TeamOfMonth";
-import NextMatchCard, { NEXT_MATCH_CANDIDATES } from "@/components/home/NextMatchCard";
+import { NEXT_MATCH_CANDIDATES } from "@/components/home/NextMatchCard";
+import HeroVisual from "@/components/home/HeroVisual";
 import UpcomingCards from "@/components/home/UpcomingCards";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { isFull } from "@/lib/matches";
@@ -74,7 +75,7 @@ export default async function HomePage() {
             backgroundSize: "56px 56px",
           }}
         />
-        <div className="container-page relative grid items-end gap-10 py-16 sm:py-24 lg:grid-cols-[1fr_22rem] lg:py-28">
+        <div className="container-page relative grid items-end gap-10 py-16 sm:py-24 lg:grid-cols-[1fr_24rem] lg:py-28">
           <div>
             <h1 className="eyebrow">Matchs de foot à Marrakech</h1>
             <p className="headline mt-4 text-[22vw] sm:text-[11rem] lg:text-[8.5rem] xl:text-[9.5rem]">
@@ -94,7 +95,7 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <NextMatchCard matches={allUpcoming} />
+          <HeroVisual photo={photos[0]} matches={allUpcoming} />
         </div>
       </section>
 
@@ -127,7 +128,8 @@ export default async function HomePage() {
         </ol>
       </section>
 
-      <PhotoStrip photos={photos} />
+      {/* The newest photo is in the hero; the strip shows the others. */}
+      <PhotoStrip photos={photos.slice(1)} />
 
       {/* Upcoming matches */}
       <section className="border-y border-line bg-canvas-deep">

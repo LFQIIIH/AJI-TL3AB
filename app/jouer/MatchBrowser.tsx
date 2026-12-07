@@ -7,6 +7,7 @@ import MatchCard from "@/components/MatchCard";
 import Modal from "@/components/Modal";
 import { BallIcon, WhatsAppIcon } from "@/components/Icons";
 import { whatsappLink } from "@/lib/config";
+import { track } from "@/lib/track";
 import { CATEGORY_LABEL, formatDay, formatDayLong, formatTime, isFull, matchStart, spotsLeft } from "@/lib/matches";
 import { rowToMatch } from "@/lib/match-row";
 import NextRelease from "./NextRelease";
@@ -202,6 +203,7 @@ export default function MatchBrowser({
     setShoes(NO_SHOES);
     setAcceptRules(false);
     loadShoeStock(m);
+    track("booking_open");
     if (isMember) {
       setModal({ kind: "member", match: m });
     } else {
@@ -247,6 +249,7 @@ export default function MatchBrowser({
       `Total sur place : ${total(modal.match)} MAD`,
     ].join("\n");
     window.open(whatsappLink(message), "_blank", "noopener,noreferrer");
+    track("booking_whatsapp");
     setModal(null);
   }
 
@@ -275,6 +278,7 @@ export default function MatchBrowser({
       } else {
         const { paid, withPack } = (await res.json().catch(() => ({ paid: walletCost(modal.match), withPack: false }))) as { paid: number; withPack?: boolean };
         setModal({ kind: "booked", match: modal.match, guests, shoes: rented, paid, withPack: Boolean(withPack) });
+        track("booking_done");
         window.dispatchEvent(new Event("ajitl3ab:wallet-changed"));
       }
     } catch {

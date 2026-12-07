@@ -16,6 +16,7 @@ import {
   TRAINING_PLACE,
 } from "@/lib/training";
 import SessionSignups from "@/components/SessionSignups";
+import TrackView from "@/components/TrackView";
 import PackOffer from "@/components/PackOffer";
 import { pageMetadata } from "@/lib/seo";
 import PageSeo from "@/components/PageSeo";
@@ -46,6 +47,7 @@ export default async function PrepaPhysiquePage() {
       {/* Hero */}
       <section className="border-b border-line">
         <div className="container-page py-16 sm:py-24">
+          <TrackView event="training_view" />
           <PageSeo
             page="training"
             schema={sessionsSchema(sessions.slice(0, SESSIONS_SHOWN), {

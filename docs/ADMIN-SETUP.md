@@ -103,3 +103,11 @@ Sur la fiche d'un match (admin ou capitaine du match), « Tirage des équipes »
 - **Suivi des ventes** : **/admin → Packs** (packs en cours, total encaissé par mois, tickets utilisés par joueur).
 - **Notification** : 5 jours avant la fin, les joueurs qui ont activé les notifications reçoivent « ⏳ Ton pack expire dans … » s'il leur reste des tickets.
 - **Changer le prix ou le contenu** : à modifier à deux endroits, `public.pack_offer()` (base de données) et `lib/packs.ts` (texte du site).
+
+## Stats (réservations)
+
+`/admin/stats` montre combien de visiteurs ouvrent la page Jouer, ouvrent une réservation, puis réservent (en ligne ou via WhatsApp), sur 7 et 30 jours et semaine par semaine, plus les vues et inscriptions du training. Compteur anonyme (identifiant aléatoire dans le navigateur, pas de compte ni d'adresse IP), une fois par visiteur et par étape toutes les 30 min ; les visites de l'équipe ne comptent pas. Table `funnel_events` (migration 0023), gardée 400 jours.
+
+## Photo d'accueil
+
+La photo la plus récente ajoutée dans `/admin/photos` s'affiche en grand en haut de la page d'accueil, avec le prochain match par-dessus. Les autres photos restent dans la bande « Ça se passe comme ça ». Sans photo, un terrain dessiné prend la place. Choisis une photo verticale ou carrée, bien nette, avec des joueurs en action.

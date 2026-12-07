@@ -7,6 +7,7 @@ import JoinBanner from "./JoinBanner";
 import PackOffer from "@/components/PackOffer";
 import { jouerDescription, pageMetadata } from "@/lib/seo";
 import PageSeo from "@/components/PageSeo";
+import TrackView from "@/components/TrackView";
 import RelatedLinks from "@/components/RelatedLinks";
 import { matchesSchema } from "@/lib/structured-data";
 
@@ -25,6 +26,7 @@ export default async function JouerPage() {
   return (
     <div className="container-page py-12 sm:py-16">
       <PageSeo page="jouer" schema={matchesSchema(matches)} />
+      <TrackView event="jouer_view" />
       <h1 className="eyebrow">Matchs de foot à venir à Marrakech</h1>
       <p className="headline mt-3 text-6xl sm:text-8xl">
         Fin <span className="text-primary">bghiti</span> tl3ab ?

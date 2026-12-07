@@ -9,6 +9,7 @@ const LINKS = [
   { href: "/admin/terrains", label: "Terrains", adminOnly: true },
   { href: "/admin/equipe", label: "Équipe", adminOnly: true },
   { href: "/admin/photos", label: "Photos", adminOnly: true },
+  { href: "/admin/stats", label: "Stats", adminOnly: true },
   { href: "/admin/erreurs", label: "Erreurs", adminOnly: true },
 ];
 

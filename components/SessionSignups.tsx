@@ -11,6 +11,8 @@ import { useSessionUser } from "@/lib/supabase/useSession";
 import { sessionPlace, SESSIONS_SHOWN, type TrainingSession } from "@/lib/training";
 import { PACK, packLastDay, type MyPack } from "@/lib/packs";
 import { FULL_REFUND_HOURS } from "@/lib/rules";
+import { track } from "@/lib/track";
+import { usePathname } from "next/navigation";
 
 type Counts = Record<string, number>;
 
@@ -123,6 +125,7 @@ export default function SessionSignups({ sessions: all, program }: { sessions: T
           : "Ça n'a pas marché. Réessaie dans un instant.",
       );
     } else {
+      if (!joined && usesPack) track("training_join");
       setMine((prev) => {
         const next = new Set(prev);
         if (joined) next.delete(id);
@@ -148,6 +151,14 @@ export default function SessionSignups({ sessions: all, program }: { sessions: T
   const trainingLeft = packs.reduce((n, k) => n + k.training_left, 0);
   return (
     <>
+      {isSupabaseConfigured && user === null && (
+        <p className="mb-4 flex items-start gap-2 text-sm text-ink-muted">
+          <Icon name="users" className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+          <span>
+            Pour t&apos;inscrire, il faut un compte joueur (10 secondes, avec Google ou ton e-mail). Tu reviens ici juste après.
+          </span>
+        </p>
+      )}
       {usesPack && user && trainingLeft > 0 && (
         <p className="mb-4 rounded-xl bg-highlight/40 px-4 py-3 text-sm font-semibold text-highlight-ink">
           🎟️ Il te reste {trainingLeft} training{trainingLeft > 1 ? "s" : ""} dans ton {PACK.name} (jusqu&apos;au{" "}
@@ -282,6 +293,7 @@ function SessionAction({
   busy: boolean;
   onToggle: () => void;
 }) {
+  const returnTo = usePathname();
   if (!isSupabaseConfigured) {
     return (
       <a
@@ -308,8 +320,8 @@ function SessionAction({
   }
   if (!user) {
     return (
-      <Link href="/connexion" className="btn-ghost w-full">
-        Connecte-toi pour t&apos;inscrire
+      <Link href={`/connexion?next=${encodeURIComponent(`${returnTo}#seances`)}`} className="btn-primary w-full">
+        Je viens
       </Link>
     );
   }

@@ -12,6 +12,13 @@ type Notice = { kind: "info" | "error"; text: string } | null;
 
 const MIN_PASSWORD = 6;
 
+/** Where to go after signing in: a same-site path from ?next=, else the account page. */
+function safeNext(next: string | null): string {
+  return next && next.startsWith("/") && !next.startsWith("//") && !next.startsWith("/\\") ? next : "/compte";
+}
+/** Read by /auth/callback after Google or an e-mail link (the redirect URL itself stays /compte). */
+const NEXT_COOKIE = "aji_next";
+
 /** Supabase auth error → short French message. */
 function authMessage(error: { code?: string; message: string; status?: number }): string {
   const code = error.code ?? "";
@@ -37,9 +44,19 @@ export default function LoginPanel() {
     params.get("erreur") ? { kind: "error", text: "La connexion n'a pas abouti. Réessaie." } : null,
   );
 
+  const next = safeNext(params.get("next"));
+
   useEffect(() => {
-    if (user) router.replace("/compte");
-  }, [user, router]);
+    if (user) router.replace(next);
+  }, [user, router, next]);
+
+  // Remember the return page for sign-ins that come back through /auth/callback.
+  useEffect(() => {
+    document.cookie =
+      next === "/compte"
+        ? `${NEXT_COOKIE}=; Max-Age=0; Path=/; SameSite=Lax`
+        : `${NEXT_COOKIE}=${encodeURIComponent(next)}; Max-Age=1800; Path=/; SameSite=Lax`;
+  }, [next]);
 
   const address = email.trim().toLowerCase();
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address);
@@ -73,7 +90,7 @@ export default function LoginPanel() {
       setBusy(null);
       if (error) return setNotice({ kind: "error", text: authMessage(error) });
       // Full load so every component (navbar…) picks up the new session.
-      return window.location.assign("/compte");
+      return window.location.assign(next);
     }
 
     const { data, error } = await auth.signUp({
@@ -83,7 +100,7 @@ export default function LoginPanel() {
     });
     setBusy(null);
     if (error) return setNotice({ kind: "error", text: authMessage(error) });
-    if (data.session) return window.location.assign("/compte");
+    if (data.session) return window.location.assign(next);
     // With e-mail confirmation on, an existing address comes back with no identities.
     if (data.user && data.user.identities?.length === 0) {
       setMode("login");

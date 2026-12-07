@@ -50,3 +50,9 @@
     @apply w-full rounded-xl border border-line-strong bg-surface px-4 py-3 text-ink placeholder:text-ink-muted/60 focus:border-primary focus:outline-none;
   }
 }
+
+/* Ball crossing the pitch in the homepage hero (only without reduced motion). */
+@keyframes hero-ball {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-56px, 28px); }
+}
